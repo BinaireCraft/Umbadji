@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umbadji | Art, malachite & créations artisanales congolaises</title>
+  <meta name="description" content="Umbadji est une marque artisanale congolaise dédiée aux œuvres d’art en malachite, bijoux artisanaux, créations en cuivre, bronze, cauris et pièces personnalisées." />
+
+  <style>
+    :root{
+      --black:#070807;
+      --black-soft:#101310;
+      --green:#0a6b48;
+      --green-2:#12a16b;
+      --malachite:#17b978;
+      --cream:#f4efe3;
+      --cream-2:#e7dcc8;
+      --copper:#b87333;
+      --gold:#d8b05b;
+      --muted:#b8b09f;
+      --white:#ffffff;
+      --shadow:0 24px 70px rgba(0,0,0,.35);
+      --radius:28px;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(18,161,107,.16), transparent 34%),
+        radial-gradient(circle at 90% 10%, rgba(184,115,51,.13), transparent 28%),
+        var(--black);
+      color:var(--cream);
+      overflow-x:hidden;
+    }
+
+    body.menu-open{
+      overflow:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    button,
+    input,
+    textarea,
+    select{
+      font:inherit;
+    }
+
+    .container{
+      width:min(1180px, 92%);
+      margin:auto;
+    }
+
+    .topbar{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      z-index:999;
+      background:rgba(7,8,7,.78);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(244,239,227,.09);
+    }
+
+    .nav{
+      min-height:82px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:22px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      cursor:pointer;
+    }
+
+    .brand-mark{
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(circle at 30% 25%, #4bf0ad, transparent 16%),
+        radial-gradient(circle at 70% 65%, #063c2a 0 24%, transparent 25%),
+        conic-gradient(from 120deg, #073d2c, #18bd7b, #06251d, #2ac789, #073d2c);
+      box-shadow:0 0 0 6px rgba(18,161,107,.08), 0 12px 30px rgba(18,161,107,.2);
+      color:var(--cream);
+      font-weight:900;
+      letter-spacing:1px;
+      font-size:12px;
+    }
+
+    .brand-text{
+      line-height:1.1;
+    }
+
+    .brand-text strong{
+      display:block;
+      font-size:20px;
+      letter-spacing:.5px;
+    }
+
+    .brand-text span{
+      font-size:12px;
+      color:var(--muted);
+      letter-spacing:1.7px;
+      text-transform:uppercase;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+
+    .nav-links button{
+      border:0;
+      background:transparent;
+      color:var(--cream-2);
+      padding:12px 13px;
+      border-radius:999px;
+      cursor:pointer;
+      transition:.25s ease;
+      font-size:14px;
+    }
+
+    .nav-links button:hover,
+    .nav-links button.active{
+      background:rgba(23,185,120,.12);
+      color:var(--white);
+    }
+
+    .nav-actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .btn{
+      border:0;
+      border-radius:999px;
+      padding:13px 20px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      cursor:pointer;
+      transition:.28s ease;
+      font-weight:700;
+      line-height:1;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg, var(--malachite), var(--green));
+      color:var(--white);
+      box-shadow:0 18px 45px rgba(18,161,107,.26);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-3px);
+      box-shadow:0 22px 55px rgba(18,161,107,.36);
+    }
+
+    .btn-outline{
+      background:rgba(244,239,227,.06);
+      color:var(--cream);
+      border:1px solid rgba(244,239,227,.18);
+    }
+
+    .btn-outline:hover{
+      background:rgba(244,239,227,.12);
+      transform:translateY(-3px);
+    }
+
+    .menu-toggle{
+      display:none;
+      width:46px;
+      height:46px;
+      border:1px solid rgba(244,239,227,.14);
+      background:rgba(244,239,227,.06);
+      border-radius:15px;
+      cursor:pointer;
+      color:var(--cream);
+    }
+
+    .menu-toggle span{
+      display:block;
+      width:21px;
+      height:2px;
+      background:var(--cream);
+      margin:5px auto;
+      transition:.25s ease;
+    }
+
+    main{
+      padding-top:82px;
+    }
+
+    .page{
+      display:none;
+      min-height:calc(100vh - 82px);
+    }
+
+    .page.active{
+      display:block;
+      animation:pageFade .45s ease;
+    }
+
+    @keyframes pageFade{
+      from{opacity:0; transform:translateY(10px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+    .hero{
+      min-height:calc(100vh - 82px);
+      position:relative;
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+      isolation:isolate;
+      background-size:cover;
+      background-position:center;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(90deg, rgba(7,8,7,.92) 0%, rgba(7,8,7,.74) 42%, rgba(7,8,7,.42) 100%),
+        radial-gradient(circle at 72% 24%, rgba(23,185,120,.25), transparent 30%);
+      z-index:-1;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      width:520px;
+      height:520px;
+      right:-140px;
+      bottom:-180px;
+      border-radius:50%;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(244,239,227,.16), transparent 12%),
+        radial-gradient(circle at 60% 58%, rgba(7,8,7,.38), transparent 24%),
+        conic-gradient(from 80deg, rgba(11,95,65,.8), rgba(23,185,120,.38), rgba(2,41,30,.8), rgba(216,176,91,.2), rgba(11,95,65,.8));
+      filter:blur(.2px);
+      opacity:.58;
+      z-index:-1;
+    }
+
+    .hero-content{
+      max-width:760px;
+      padding:80px 0;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:9px 14px;
+      border:1px solid rgba(216,176,91,.35);
+      border-radius:999px;
+      background:rgba(7,8,7,.38);
+      color:var(--gold);
+      text-transform:uppercase;
+      letter-spacing:2px;
+      font-size:12px;
+      font-weight:800;
+      margin-bottom:22px;
+    }
+
+    .eyebrow::before{
+      content:"";
+      width:9px;
+      height:9px;
+      border-radius:50%;
+      background:var(--malachite);
+      box-shadow:0 0 18px var(--malachite);
+    }
+
+    h1{
+      font-size:clamp(42px, 7vw, 88px);
+      line-height:.96;
+      letter-spacing:-3px;
+      margin-bottom:24px;
+    }
+
+    .hero p{
+      color:var(--cream-2);
+      font-size:clamp(17px, 2vw, 21px);
+      line-height:1.75;
+      max-width:680px;
+      margin-bottom:30px;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-bottom:34px;
+    }
+
+    .hero-stats{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(120px, 1fr));
+      gap:14px;
+      max-width:650px;
+    }
+
+    .stat-card{
+      padding:18px;
+      border-radius:22px;
+      background:rgba(244,239,227,.07);
+      border:1px solid rgba(244,239,227,.12);
+      backdrop-filter:blur(10px);
+    }
+
+    .stat-card strong{
+      display:block;
+      font-size:25px;
+      color:var(--white);
+      margin-bottom:5px;
+    }
+
+    .stat-card span{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .section{
+      padding:96px 0;
+      position:relative;
+    }
+
+    .section.light{
+      background:var(--cream);
+      color:#151510;
+    }
+
+    .section-title{
+      max-width:800px;
+      margin-bottom:42px;
+    }
+
+    .section-title.center{
+      text-align:center;
+      margin-inline:auto;
+    }
+
+    .section-title .label{
+      color:var(--gold);
+      text-transform:uppercase;
+      letter-spacing:2px;
+      font-size:12px;
+      font-weight:900;
+      margin-bottom:13px;
+      display:block;
+    }
+
+    .section.light .section-title .label{
+      color:#8a5a22;
+    }
+
+    .section-title h2{
+      font-size:clamp(30px, 4vw, 54px);
+      line-height:1.05;
+      letter-spacing:-1.5px;
+      margin-bottom:16px;
+    }
+
+    .section-title p{
+      color:var(--muted);
+      line-height:1.8;
+      font-size:17px;
+    }
+
+    .section.light .section-title p{
+      color:#5e574c;
+    }
+
+    .grid{
+      display:grid;
+      gap:24px;
+    }
+
+    .grid-2{
+      grid-template-columns:repeat(2, 1fr);
+    }
+
+    .grid-3{
+      grid-template-columns:repeat(3, 1fr);
+    }
+
+    .grid-4{
+      grid-template-columns:repeat(4, 1fr);
+    }
+
+    .card{
+      border-radius:var(--radius);
+      background:linear-gradient(180deg, rgba(244,239,227,.09), rgba(244,239,227,.04));
+      border:1px solid rgba(244,239,227,.12);
+      padding:28px;
+      box-shadow:0 16px 55px rgba(0,0,0,.16);
+      transition:.3s ease;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      border-color:rgba(23,185,120,.38);
+      box-shadow:var(--shadow);
+    }
+
+    .section.light .card{
+      background:#fffaf0;
+      border-color:rgba(7,8,7,.08);
+      box-shadow:0 20px 55px rgba(38,28,12,.08);
+    }
+
+    .icon-box{
+      width:58px;
+      height:58px;
+      border-radius:20px;
+      display:grid;
+      place-items:center;
+      margin-bottom:22px;
+      background:
+        radial-gradient(circle at 35% 25%, rgba(255,255,255,.25), transparent 18%),
+        linear-gradient(135deg, var(--green), var(--malachite));
+      color:var(--white);
+      font-size:24px;
+      font-weight:900;
+    }
+
+    .card h3{
+      font-size:22px;
+      margin-bottom:12px;
+    }
+
+    .card p{
+      color:var(--muted);
+      line-height:1.75;
+    }
+
+    .section.light .card p{
+      color:#625b50;
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns:1.02fr .98fr;
+      gap:48px;
+      align-items:center;
+    }
+
+    .image-frame{
+      border-radius:34px;
+      overflow:hidden;
+      position:relative;
+      min-height:540px;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(216,176,91,.2);
+      background:#111;
+    }
+
+    .image-frame img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      position:absolute;
+      inset:0;
+    }
+
+    .image-frame::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg, transparent, rgba(7,8,7,.55));
+    }
+
+    .floating-note{
+      position:absolute;
+      left:24px;
+      right:24px;
+      bottom:24px;
+      z-index:2;
+      padding:22px;
+      border-radius:24px;
+      background:rgba(7,8,7,.72);
+      border:1px solid rgba(244,239,227,.14);
+      backdrop-filter:blur(14px);
+    }
+
+    .floating-note strong{
+      display:block;
+      font-size:21px;
+      margin-bottom:8px;
+    }
+
+    .floating-note span{
+      color:var(--cream-2);
+      line-height:1.55;
+    }
+
+    .malachite-panel{
+      border-radius:34px;
+      padding:40px;
+      background:
+        radial-gradient(circle at 20% 22%, rgba(255,255,255,.14), transparent 9%),
+        radial-gradient(circle at 70% 65%, rgba(0,0,0,.26), transparent 23%),
+        conic-gradient(from 60deg, #052b20, #0c7b54, #13b979, #063427, #0f5f43, #052b20);
+      box-shadow:0 28px 80px rgba(18,161,107,.18);
+      border:1px solid rgba(244,239,227,.12);
+    }
+
+    .malachite-panel h3{
+      font-size:32px;
+      margin-bottom:16px;
+    }
+
+    .malachite-panel p{
+      color:var(--cream);
+      line-height:1.75;
+      margin-bottom:22px;
+    }
+
+    .list{
+      display:grid;
+      gap:13px;
+      margin-top:20px;
+    }
+
+    .list li{
+      list-style:none;
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      color:var(--cream-2);
+      line-height:1.55;
+    }
+
+    .list li::before{
+      content:"";
+      width:9px;
+      min-width:9px;
+      height:9px;
+      margin-top:8px;
+      border-radius:50%;
+      background:var(--gold);
+    }
+
+    .category-card{
+      min-height:270px;
+      border-radius:32px;
+      overflow:hidden;
+      position:relative;
+      cursor:pointer;
+      background:#111;
+      box-shadow:0 18px 55px rgba(0,0,0,.28);
+    }
+
+    .category-card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      position:absolute;
+      inset:0;
+      transition:.45s ease;
+    }
+
+    .category-card:hover img{
+      transform:scale(1.08);
+    }
+
+    .category-card::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg, rgba(7,8,7,.08), rgba(7,8,7,.82));
+    }
+
+    .category-content{
+      position:absolute;
+      left:24px;
+      right:24px;
+      bottom:24px;
+      z-index:2;
+    }
+
+    .category-content span{
+      color:var(--gold);
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:1.7px;
+      font-weight:900;
+    }
+
+    .category-content h3{
+      font-size:26px;
+      margin-top:8px;
+    }
+
+    .filters{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:32px;
+    }
+
+    .filter-btn{
+      border:1px solid rgba(244,239,227,.16);
+      background:rgba(244,239,227,.06);
+      color:var(--cream);
+      border-radius:999px;
+      padding:12px 17px;
+      cursor:pointer;
+      transition:.25s ease;
+      font-weight:700;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover{
+      background:var(--malachite);
+      border-color:var(--malachite);
+      color:#fff;
+    }
+
+    .products-grid{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:22px;
+    }
+
+    .product-card{
+      border-radius:30px;
+      overflow:hidden;
+      background:rgba(244,239,227,.07);
+      border:1px solid rgba(244,239,227,.12);
+      transition:.3s ease;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .product-card:hover{
+      transform:translateY(-8px);
+      box-shadow:var(--shadow);
+      border-color:rgba(23,185,120,.38);
+    }
+
+    .product-img{
+      height:240px;
+      position:relative;
+      overflow:hidden;
+      background:#111;
+    }
+
+    .product-img img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:.45s ease;
+    }
+
+    .product-card:hover .product-img img{
+      transform:scale(1.08);
+    }
+
+    .tag{
+      position:absolute;
+      top:14px;
+      left:14px;
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:800;
+      background:rgba(7,8,7,.72);
+      color:var(--cream);
+      backdrop-filter:blur(10px);
+    }
+
+    .product-body{
+      padding:22px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      flex:1;
+    }
+
+    .product-body h3{
+      font-size:20px;
+    }
+
+    .product-body p{
+      color:var(--muted);
+      line-height:1.62;
+      font-size:14px;
+    }
+
+    .product-meta{
+      display:grid;
+      gap:7px;
+      color:var(--cream-2);
+      font-size:13px;
+      margin-top:auto;
+    }
+
+    .product-meta strong{
+      color:var(--gold);
+    }
+
+    .product-body .btn{
+      width:100%;
+      margin-top:8px;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:1.1fr .9fr 1fr;
+      gap:18px;
+    }
+
+    .gallery-item{
+      min-height:260px;
+      border-radius:28px;
+      overflow:hidden;
+      position:relative;
+      background:#111;
+      border:1px solid rgba(244,239,227,.1);
+    }
+
+    .gallery-item.tall{
+      grid-row:span 2;
+      min-height:540px;
+    }
+
+    .gallery-item.wide{
+      grid-column:span 2;
+    }
+
+    .gallery-item img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      position:absolute;
+      inset:0;
+      transition:.45s ease;
+    }
+
+    .gallery-item:hover img{
+      transform:scale(1.06);
+    }
+
+    .gallery-item::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg, transparent 35%, rgba(7,8,7,.78));
+      opacity:.95;
+    }
+
+    .gallery-caption{
+      position:absolute;
+      left:20px;
+      right:20px;
+      bottom:20px;
+      z-index:2;
+    }
+
+    .gallery-caption strong{
+      display:block;
+      font-size:20px;
+      margin-bottom:5px;
+    }
+
+    .gallery-caption span{
+      color:var(--cream-2);
+      font-size:14px;
+    }
+
+    .timeline{
+      display:grid;
+      gap:18px;
+      position:relative;
+    }
+
+    .event-card{
+      display:grid;
+      grid-template-columns:150px 1fr;
+      gap:24px;
+      padding:26px;
+      border-radius:28px;
+      background:rgba(244,239,227,.07);
+      border:1px solid rgba(244,239,227,.12);
+      transition:.3s ease;
+    }
+
+    .event-card:hover{
+      transform:translateX(8px);
+      border-color:rgba(23,185,120,.35);
+    }
+
+    .event-date{
+      border-radius:22px;
+      padding:18px;
+      background:linear-gradient(135deg, rgba(23,185,120,.24), rgba(184,115,51,.16));
+      border:1px solid rgba(216,176,91,.22);
+    }
+
+    .event-date strong{
+      font-size:28px;
+      display:block;
+      color:var(--gold);
+    }
+
+    .event-date span{
+      color:var(--cream-2);
+      font-size:13px;
+    }
+
+    .event-card h3{
+      font-size:24px;
+      margin-bottom:8px;
+    }
+
+    .event-card p{
+      color:var(--muted);
+      line-height:1.75;
+    }
+
+    .testimonial{
+      padding:30px;
+      border-radius:30px;
+      background:rgba(244,239,227,.07);
+      border:1px solid rgba(244,239,227,.12);
+    }
+
+    .testimonial p{
+      color:var(--cream-2);
+      line-height:1.8;
+      margin-bottom:20px;
+      font-size:16px;
+    }
+
+    .client{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .avatar{
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      background:linear-gradient(135deg, var(--green), var(--copper));
+      display:grid;
+      place-items:center;
+      font-weight:900;
+    }
+
+    .client strong{
+      display:block;
+      margin-bottom:4px;
+    }
+
+    .client span{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .form-wrap{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:34px;
+      align-items:start;
+    }
+
+    .contact-box{
+      padding:32px;
+      border-radius:32px;
+      background:
+        radial-gradient(circle at top left, rgba(23,185,120,.2), transparent 36%),
+        rgba(244,239,227,.07);
+      border:1px solid rgba(244,239,227,.12);
+    }
+
+    .contact-box h3{
+      font-size:28px;
+      margin-bottom:16px;
+    }
+
+    .contact-box p{
+      color:var(--muted);
+      line-height:1.75;
+      margin-bottom:24px;
+    }
+
+    .contact-list{
+      display:grid;
+      gap:14px;
+      margin-bottom:26px;
+    }
+
+    .contact-list a,
+    .contact-list div{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:14px;
+      border-radius:18px;
+      background:rgba(244,239,227,.06);
+      color:var(--cream-2);
+      border:1px solid rgba(244,239,227,.09);
+    }
+
+    form{
+      padding:32px;
+      border-radius:32px;
+      background:rgba(244,239,227,.07);
+      border:1px solid rgba(244,239,227,.12);
+      box-shadow:0 20px 70px rgba(0,0,0,.18);
+    }
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:16px;
+    }
+
+    .field{
+      display:grid;
+      gap:8px;
+      margin-bottom:16px;
+    }
+
+    .field.full{
+      grid-column:1 / -1;
+    }
+
+    label{
+      color:var(--cream-2);
+      font-size:14px;
+      font-weight:700;
+    }
+
+    input,
+    textarea,
+    select{
+      width:100%;
+      border:1px solid rgba(244,239,227,.14);
+      background:rgba(7,8,7,.52);
+      color:var(--cream);
+      padding:15px 16px;
+      border-radius:16px;
+      outline:none;
+      transition:.25s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus{
+      border-color:var(--malachite);
+      box-shadow:0 0 0 4px rgba(23,185,120,.12);
+    }
+
+    textarea{
+      resize:vertical;
+      min-height:135px;
+    }
+
+    .form-message{
+      margin-top:14px;
+      padding:13px 15px;
+      border-radius:15px;
+      display:none;
+      line-height:1.5;
+    }
+
+    .form-message.success{
+      display:block;
+      background:rgba(23,185,120,.15);
+      border:1px solid rgba(23,185,120,.35);
+      color:#c9ffe8;
+    }
+
+    .form-message.error{
+      display:block;
+      background:rgba(184,72,51,.16);
+      border:1px solid rgba(255,120,90,.3);
+      color:#ffd8cf;
+    }
+
+    .footer{
+      background:#040504;
+      border-top:1px solid rgba(244,239,227,.09);
+      padding:64px 0 26px;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:1.25fr .75fr .75fr 1fr;
+      gap:34px;
+      margin-bottom:38px;
+    }
+
+    .footer h3{
+      margin-bottom:18px;
+      font-size:20px;
+    }
+
+    .footer p,
+    .footer a{
+      color:var(--muted);
+      line-height:1.75;
+      font-size:15px;
+    }
+
+    .footer a:hover{
+      color:var(--malachite);
+    }
+
+    .footer-links{
+      display:grid;
+      gap:9px;
+    }
+
+    .footer-bottom{
+      border-top:1px solid rgba(244,239,227,.08);
+      padding-top:22px;
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      color:var(--muted);
+      font-size:14px;
+      flex-wrap:wrap;
+    }
+
+    .back-top{
+      position:fixed;
+      right:20px;
+      bottom:22px;
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      border:1px solid rgba(244,239,227,.16);
+      background:linear-gradient(135deg, var(--green), var(--malachite));
+      color:white;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      z-index:600;
+      opacity:0;
+      pointer-events:none;
+      transform:translateY(10px);
+      transition:.25s ease;
+      font-size:20px;
+    }
+
+    .back-top.visible{
+      opacity:1;
+      pointer-events:auto;
+      transform:translateY(0);
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(26px);
+      transition:.7s ease;
+    }
+
+    .reveal.visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .mini-banner{
+      padding:34px;
+      border-radius:34px;
+      background:
+        linear-gradient(135deg, rgba(23,185,120,.22), rgba(184,115,51,.15)),
+        rgba(244,239,227,.06);
+      border:1px solid rgba(216,176,91,.18);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+      flex-wrap:wrap;
+    }
+
+    .mini-banner h3{
+      font-size:30px;
+      margin-bottom:8px;
+    }
+
+    .mini-banner p{
+      color:var(--cream-2);
+      line-height:1.65;
+      max-width:660px;
+    }
+
+    @media(max-width:1100px){
+      .nav-links{
+        position:fixed;
+        top:82px;
+        left:0;
+        width:100%;
+        height:calc(100vh - 82px);
+        background:rgba(7,8,7,.97);
+        backdrop-filter:blur(18px);
+        display:flex;
+        flex-direction:column;
+        align-items:stretch;
+        padding:24px;
+        transform:translateX(100%);
+        transition:.3s ease;
+        overflow-y:auto;
+      }
+
+      body.menu-open .nav-links{
+        transform:translateX(0);
+      }
+
+      .nav-links button{
+        width:100%;
+        text-align:left;
+        border-radius:18px;
+        padding:16px;
+        font-size:16px;
+      }
+
+      .menu-toggle{
+        display:block;
+      }
+
+      .nav-actions .btn-primary{
+        display:none;
+      }
+
+      .products-grid,
+      .grid-4{
+        grid-template-columns:repeat(3, 1fr);
+      }
+
+      .footer-grid{
+        grid-template-columns:repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width:900px){
+      .hero{
+        min-height:auto;
+      }
+
+      .hero-content{
+        padding:88px 0 70px;
+      }
+
+      .hero-stats{
+        grid-template-columns:1fr;
+      }
+
+      .split,
+      .form-wrap,
+      .grid-2{
+        grid-template-columns:1fr;
+      }
+
+      .grid-3,
+      .products-grid,
+      .grid-4{
+        grid-template-columns:repeat(2, 1fr);
+      }
+
+      .gallery{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .gallery-item.wide{
+        grid-column:span 1;
+      }
+
+      .event-card{
+        grid-template-columns:1fr;
+      }
+
+      .image-frame{
+        min-height:420px;
+      }
+    }
+
+    @media(max-width:620px){
+      .brand-text span{
+        display:none;
+      }
+
+      .brand-text strong{
+        font-size:18px;
+      }
+
+      .section{
+        padding:72px 0;
+      }
+
+      h1{
+        letter-spacing:-1.8px;
+      }
+
+      .hero-actions{
+        flex-direction:column;
+      }
+
+      .btn{
+        width:100%;
+      }
+
+      .grid-3,
+      .grid-4,
+      .products-grid,
+      .gallery,
+      .form-grid,
+      .footer-grid{
+        grid-template-columns:1fr;
+      }
+
+      .gallery-item.tall,
+      .gallery-item{
+        min-height:320px;
+      }
+
+      .card,
+      form,
+      .contact-box,
+      .malachite-panel{
+        padding:24px;
+        border-radius:24px;
+      }
+
+      .category-card{
+        min-height:240px;
+      }
+
+      .footer-bottom{
+        flex-direction:column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" onclick="showPage('accueil')">
+        <div class="brand-mark">UM</div>
+        <div class="brand-text">
+          <strong>Umbadji</strong>
+          <span>Artisanat congolais</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-btn active" data-page="accueil">Accueil</button>
+        <button class="nav-btn" data-page="apropos">À propos</button>
+        <button class="nav-btn" data-page="creations">Créations</button>
+        <button class="nav-btn" data-page="bijoux">Bijoux</button>
+        <button class="nav-btn" data-page="malachite">Objets en malachite</button>
+        <button class="nav-btn" data-page="personnalise">Commandes</button>
+        <button class="nav-btn" data-page="galerie">Galerie</button>
+        <button class="nav-btn" data-page="evenements">Événements</button>
+        <button class="nav-btn" data-page="contact">Contact</button>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="#" onclick="openWhatsApp('Bonjour Umbadji, je souhaite découvrir vos créations artisanales.')">Commander</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="accueil" class="page active">
+      <div class="hero" style="background-image:url('https://images.unsplash.com/photo-1606722590583-6951b5ea92ad?auto=format&fit=crop&w=1800&q=80');">
+        <div class="container hero-content">
+          <span class="eyebrow">Art congolais contemporain</span>
+          <h1>La malachite, le cuivre et l’âme africaine en pièces uniques.</h1>
+          <p>Umbadji façonne des œuvres d’art, bijoux et objets décoratifs inspirés de l’identité congolaise. Chaque création porte la trace de la main, de la matière et d’une histoire culturelle forte.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="showPage('creations')">Explorer les créations</button>
+            <button class="btn btn-outline" onclick="showPage('personnalise')">Demander une pièce personnalisée</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <strong>Fait main</strong>
+              <span>Des créations travaillées avec soin</span>
+            </div>
+            <div class="stat-card">
+              <strong>Malachite</strong>
+              <span>Une pierre forte de l’identité congolaise</span>
+            </div>
+            <div class="stat-card">
+              <strong>Pièces uniques</strong>
+              <span>Bijoux, sculptures et objets décoratifs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container split">
+          <div class="section-title reveal">
+            <span class="label">La marque</span>
+            <h2>Umbadji célèbre la beauté des matières africaines.</h2>
+            <p>À travers la malachite, le cuivre, le bronze, les cauris et les formes inspirées du patrimoine congolais, Umbadji crée des pièces qui associent élégance, culture et savoir-faire artisanal.</p>
+            <ul class="list">
+              <li>Bijoux artisanaux pour femmes et hommes.</li>
+              <li>Objets décoratifs pour intérieurs, bureaux et espaces culturels.</li>
+              <li>Pièces personnalisées pour cadeaux, collections et expositions.</li>
+            </ul>
+            <div style="margin-top:28px;">
+              <button class="btn btn-primary" onclick="showPage('apropos')">Découvrir l’histoire</button>
+            </div>
+          </div>
+
+          <div class="image-frame reveal">
+            <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=80" alt="Bijou artisanal en pierre verte">
+            <div class="floating-note">
+              <strong>L’élégance de la matière</strong>
+              <span>Chaque pierre révèle des veinures naturelles qui rendent chaque création différente.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section light">
+        <div class="container">
+          <div class="section-title center reveal">
+            <span class="label">Univers Umbadji</span>
+            <h2>Des créations pour porter, offrir et exposer.</h2>
+            <p>La marque développe plusieurs familles de pièces pour répondre aux amateurs d’art, aux passionnés de bijoux et aux personnes qui recherchent un objet culturel fort.</p>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="category-card reveal" onclick="showPage('bijoux')">
+              <img src="https://images.unsplash.com/photo-1531995811006-35cb42e1a022?auto=format&fit=crop&w=900&q=80" alt="Bijoux artisanaux">
+              <div class="category-content">
+                <span>Bijoux</span>
+                <h3>Bagues, colliers, bracelets</h3>
+              </div>
+            </div>
+            <div class="category-card reveal" onclick="showPage('malachite')">
+              <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=80" alt="Objet décoratif en pierre">
+              <div class="category-content">
+                <span>Objets d’art</span>
+                <h3>Décoration en malachite</h3>
+              </div>
+            </div>
+            <div class="category-card reveal" onclick="showPage('personnalise')">
+              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80" alt="Artisan au travail">
+              <div class="category-content">
+                <span>Sur commande</span>
+                <h3>Pièces personnalisées</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-title reveal">
+            <span class="label">Produits populaires</span>
+            <h2>Des pièces remarquées pour leur caractère et leur finition.</h2>
+          </div>
+
+          <div class="products-grid" id="popularProducts"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container mini-banner reveal">
+          <div>
+            <h3>Vous recherchez une pièce spéciale ?</h3>
+            <p>Umbadji réalise des commandes personnalisées selon la matière, la forme, l’usage et l’occasion : cadeau, décoration, exposition, identité d’entreprise ou collection privée.</p>
+          </div>
+          <button class="btn btn-primary" onclick="showPage('personnalise')">Faire une demande</button>
+        </div>
+      </section>
+    </section>
+
+    <section id="apropos" class="page">
+      <div class="hero" style="background-image:url('https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&w=1800&q=80');">
+        <div class="container hero-content">
+          <span class="eyebrow">À propos</span>
+          <h1>Une marque portée par un artiste entrepreneur.</h1>
+          <p>Umbadji valorise le travail de la main, l’authenticité des matières locales et la puissance visuelle de l’art africain dans des créations destinées à être portées, offertes et collectionnées.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="showPage('creations')">Voir les créations</button>
+            <button class="btn btn-outline" onclick="showPage('evenements')">Voir les expositions</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container split">
+          <div class="image-frame reveal">
+            <img src="https://images.unsplash.com/photo-1597262975002-c5c3b14bbd62?auto=format&fit=crop&w=1200&q=80" alt="Art africain et sculpture">
+            <div class="floating-note">
+              <strong>Art, matière et identité</strong>
+              <span>Une démarche créative inspirée par la culture congolaise et les formes africaines.</span>
+            </div>
+          </div>
+
+          <div class="section-title reveal">
+            <span class="label">Notre démarche</span>
+            <h2>Transformer la matière en symbole.</h2>
+            <p>Le travail d’Umbadji commence par l’observation de la matière : les nuances de la malachite, la chaleur du cuivre, la noblesse du bronze, la mémoire des cauris. Chaque création est pensée pour garder une présence forte, à la fois artistique et élégante.</p>
+            <p style="margin-top:16px;">La marque s’adresse aux particuliers, collectionneurs, touristes, professionnels, institutions culturelles et personnes qui souhaitent offrir une pièce porteuse de sens.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section light">
+        <div class="container">
+          <div class="section-title center reveal">
+            <span class="label">Pourquoi choisir Umbadji</span>
+            <h2>Une signature artisanale, culturelle et premium.</h2>
+          </div>
+
+          <div class="grid grid-4">
+            <div class="card reveal">
+              <div class="icon-box">01</div>
+              <h3>Authenticité</h3>
+              <p>Des créations inspirées de l’identité congolaise, des matières naturelles et de l’art africain.</p>
+            </div>
+            <div class="card reveal">
+              <div class="icon-box">02</div>
+              <h3>Fait main</h3>
+              <p>Chaque pièce est travaillée avec attention, ce qui lui donne une présence unique.</p>
+            </div>
+            <div class="card reveal">
+              <div class="icon-box">03</div>
+              <h3>Pièces uniques</h3>
+              <p>Les veinures de la malachite et les finitions artisanales rendent chaque création singulière.</p>
+            </div>
+            <div class="card reveal">
+              <div class="icon-box">04</div>
+              <h3>Personnalisation</h3>
+              <p>Des commandes sur mesure peuvent être réalisées selon l’usage, le style et l’occasion.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="malachite-panel reveal">
+            <h3>La malachite au cœur de l’univers Umbadji.</h3>
+            <p>Avec ses tons verts profonds et ses lignes naturelles, la malachite est une matière emblématique. Umbadji l’utilise pour créer des bijoux, des cartes décoratives, des sculptures et des objets qui affirment une esthétique africaine contemporaine.</p>
+            <button class="btn btn-outline" onclick="showPage('malachite')">Découvrir les objets en malachite</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="creations" class="page">
+      <div class="hero" style="background-image:url('https://images.unsplash.com/photo-1589674781759-c21c37956a44?auto=format&fit=crop&w=1800&q=80');">
+        <div class="container hero-content">
+          <span class="eyebrow">Créations</span>
+          <h1>Catalogue artisanal Umbadji.</h1>
+          <p>Bijoux, objets décoratifs, sculptures et pièces personnalisées : découvrez des créations qui associent la force de la matière et l’élégance africaine.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">Voir le catalogue</button>
+            <button class="btn btn-outline" onclick="showPage('personnalise')">Commander sur mesure</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="section" id="catalogue">
+        <div class="container">
+          <div class="section-title reveal">
+            <span class="label">Catalogue</span>
+            <h2>Filtrer les créations par catégorie.</h2>
+            <p>Sélectionnez une catégorie pour parcourir les pièces disponibles et envoyer rapidement votre demande de commande.</p>
+          </div>
+
+          <div class="filters reveal">
+            <button class="filter-btn active" data-filter="all">Tout</button>
+            <button class="filter-btn" data-filter="Bijoux">Bijoux</button>
+            <button class="filter-btn" data-filter="Malachite">Malachite</button>
+            <button class="filter-btn" data-filter="Cuivre">Cuivre</button>
+            <button class="filter-btn" data-filter="Décoration">Décoration</button>
+            <button class="filter-btn" data-filter="Personnalisé">Personnalisé</button>
+          </div>
+
+          <div class="products-grid" id="productsGrid"></div>
+        </div>
+      </section>
+
+      <section class="section light">
+        <div class="container">
+          <div class="section-title center reveal">
+            <span class="label">Pièces uniques</span>
+            <h2>Chaque création possède sa propre personnalité.</h2>
+            <p>Les formes, les finitions, les reflets et les veinures naturelles donnent à chaque pièce un caractère différent.</p>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="card reveal">
+              <h3>Pour offrir</h3>
+              <p>Des cadeaux élégants pour anniversaires, cérémonies, distinctions, remerciements et souvenirs culturels.</p>
+            </div>
+            <div class="card reveal">
+              <h3>Pour décorer</h3>
+              <p>Des objets de caractère pour salons, bureaux, espaces d’accueil, galeries et lieux de prestige.</p>
+            </div>
+            <div class="card reveal">
+              <h3>Pour collectionner</h3>
+              <p>Des créations qui s’inscrivent dans une démarche culturelle, artistique et patrimoniale.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="bijoux" class="page">
+      <div class="hero" style="background-image:url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1800&q=80');">
+        <div class="container hero-content">
+          <span class="eyebrow">Bijoux artisanaux</span>
+          <h1>Des bijoux qui portent une identité.</h1>
+          <p>Bagues, bracelets, colliers et boucles d’oreilles conçus avec des matières expressives : malachite, cuivre, cauris et finitions artisanales.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="openWhatsApp('Bonjour Umbadji, je souhaite commander un bijou artisanal.')">Commander un bijou</button>
+            <button class="btn btn-outline" onclick="showPage('creations')">Voir tout le catalogue</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-title reveal">
+            <span class="label">Sélection bijoux</span>
+            <h2>Des pièces sobres, culturelles et élégantes.</h2>
+          </div>
+
+          <div class="products-grid" id="jewelryProducts"></div>
+        </div>
+      </section>
+
+      <section class="section light">
+        <div class="container split">
+          <div class="section-title reveal">
+            <span class="label">Finitions</span>
+            <h2>Une attention portée aux détails.</h2>
+            <p>Umbadji travaille les associations de matières pour obtenir des bijoux équilibrés : pierre, métal, formes naturelles et inspirations culturelles. Les créations peuvent être adaptées selon le style recherché.</p>
+            <ul class="list" style="color:#222;">
+              <li style="color:#222;">Choix de matière dominante.</li>
+              <li style="color:#222;">Adaptation de taille selon la commande.</li>
+              <li style="color:#222;">Possibilité de créer une pièce coordonnée.</li>
+            </ul>
+          </div>
+
+          <div class="image-frame reveal">
+            <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=1200&q=80" alt="Bijoux élégants">
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="malachite" class="page">
+      <div class="hero" style="background-image:url('https://images.unsplash.com/photo-1615529162924-f8605388461d?auto=format&fit=crop&w=1800&q=80');">
+        <div class="container hero-content">
+          <span class="eyebrow">Objets d’art en malachite</span>
+          <h1>Une pierre verte, une présence rare.</h1>
+          <p>La malachite donne naissance à des objets décoratifs, cartes, sculptures et pièces de prestige pour espaces personnels, professionnels et culturels.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="openWhatsApp('Bonjour Umbadji, je souhaite commander un objet d’art en malachite.')">Commander une pièce</button>
+            <button class="btn btn-outline" onclick="showPage('galerie')">Voir la galerie</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container split">
+          <div class="malachite-panel reveal">
+            <h3>La signature visuelle d’Umbadji.</h3>
+            <p>La malachite se distingue par ses variations de vert et ses lignes naturelles. Elle est idéale pour les pièces décoratives, les objets de collection et les cadeaux à forte valeur symbolique.</p>
+            <ul class="list">
+              <li>Cartes décoratives et formes géographiques.</li>
+              <li>Sculptures et objets d’intérieur.</li>
+              <li>Pièces de bureau et cadeaux de prestige.</li>
+            </ul>
+          </div>
+
+          <div class="image-frame reveal">
+            <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=1200&q=80" alt="Pierre verte décorative">
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-title reveal">
+            <span class="label">Sélection malachite</span>
+            <h2>Objets décoratifs et pièces de caractère.</h2>
+          </div>
+
+          <div class="products-grid" id="malachiteProducts"></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="personnalise" class="page">
+      <div class="hero" style="background-image:url('https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1800&q=80');">
+        <div class="container hero-content">
+          <span class="eyebrow">Commandes personnalisées</span>
+          <h1>Créer une pièce qui vous ressemble.</h1>
+          <p>Umbadji accompagne vos demandes sur mesure : choix de matière, format, style, inscription, usage, finition et destination de la pièce.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="document.getElementById('customForm').scrollIntoView({behavior:'smooth'})">Remplir le formulaire</button>
+            <button class="btn btn-outline" onclick="openWhatsApp('Bonjour Umbadji, je souhaite discuter d’une commande personnalisée.')">Écrire sur WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-title center reveal">
+            <span class="label">Processus</span>
+            <h2>Une commande claire, de l’idée à la réalisation.</h2>
+          </div>
+
+          <div class="grid grid-4">
+            <div class="card reveal">
+              <div class="icon-box">1</div>
+              <h3>Votre idée</h3>
+              <p>Vous décrivez la pièce souhaitée, l’usage, la matière et les dimensions approximatives.</p>
+            </div>
+            <div class="card reveal">
+              <div class="icon-box">2</div>
+              <h3>Orientation</h3>
+              <p>Umbadji vous conseille sur la faisabilité, le style, la finition et les options possibles.</p>
+            </div>
+            <div class="card reveal">
+              <div class="icon-box">3</div>
+              <h3>Réalisation</h3>
+              <p>La pièce est travaillée avec soin selon les indications validées.</p>
+            </div>
+            <div class="card reveal">
+              <div class="icon-box">4</div>
+              <h3>Livraison</h3>
+              <p>Vous recevez une création unique, pensée pour votre besoin et votre occasion.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="customForm">
+        <div class="container form-wrap">
+          <div class="contact-box reveal">
+            <h3>Votre demande sur mesure</h3>
+            <p>Remplissez les informations essentielles pour permettre à Umbadji de comprendre votre projet. Le message sera préparé automatiquement pour WhatsApp.</p>
+            <div class="contact-list">
+              <div>Matériaux : malachite, cuivre, bronze, cauris</div>
+              <div>Types : bijoux, décoration, sculpture, cadeau</div>
+              <div>Usage : personnel, professionnel, exposition</div>
+            </div>
+          </div>
+
+          <form id="orderForm" class="reveal">
+            <div class="form-grid">
+              <div class="field">
+                <label for="orderName">Nom complet</label>
+                <input type="text" id="orderName" placeholder="Votre nom" required>
+              </div>
+              <div class="field">
+                <label for="orderPhone">Téléphone</label>
+                <input type="tel" id="orderPhone" placeholder="+243 ..." required>
+              </div>
+              <div class="field">
+                <label for="orderType">Type de création</label>
+                <select id="orderType" required>
+                  <option value="">Choisir</option>
+                  <option>Bijou artisanal</option>
+                  <option>Objet décoratif</option>
+                  <option>Sculpture</option>
+                  <option>Carte en malachite</option>
+                  <option>Pièce de prestige</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="orderMaterial">Matière souhaitée</label>
+                <select id="orderMaterial" required>
+                  <option value="">Choisir</option>
+                  <option>Malachite</option>
+                  <option>Cuivre</option>
+                  <option>Bronze</option>
+                  <option>Cauris</option>
+                  <option>Association de matières</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="orderMessage">Description de la pièce</label>
+                <textarea id="orderMessage" placeholder="Décrivez la forme, la taille, l’occasion, le style souhaité..." required></textarea>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Envoyer la demande sur WhatsApp</button>
+            <div id="orderFormMessage" class="form-message"></div>
+          </form>
+        </div>
+      </section>
+    </section>
+
+    <section id="galerie" class="page">
+      <div class="hero" style="background-image:url('https://images.unsplash.com/photo-1577720643272-265f09367456?auto=format&fit=crop&w=1800&q=80');">
+        <div class="container hero-content">
+          <span class="eyebrow">Galerie</span>
+          <h1>Regards sur la matière et le geste.</h1>
+          <p>Un univers visuel inspiré des ateliers, des galeries, des expositions, des bijoux et des objets qui donnent à la matière une dimension culturelle.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="openWhatsApp('Bonjour Umbadji, je souhaite recevoir plus d’images de vos créations.')">Demander plus d’images</button>
+            <button class="btn btn-outline" onclick="showPage('evenements')">Voir les événements</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-title reveal">
+            <span class="label">Images</span>
+            <h2>Créations, matières et inspirations.</h2>
+          </div>
+
+          <div class="gallery">
+            <div class="gallery-item tall reveal">
+              <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=80" alt="Bijoux en exposition">
+              <div class="gallery-caption">
+                <strong>Bijoux de caractère</strong>
+                <span>Des pièces à porter avec élégance.</span>
+              </div>
+            </div>
+            <div class="gallery-item reveal">
+              <img src="https://images.unsplash.com/photo-1615486511262-c27cf0a0d45f?auto=format&fit=crop&w=900&q=80" alt="Pierre verte">
+              <div class="gallery-caption">
+                <strong>Matière vivante</strong>
+                <span>La beauté naturelle de la pierre.</span>
+              </div>
+            </div>
+            <div class="gallery-item reveal">
+              <img src="https://images.unsplash.com/photo-1504194104404-433180773017?auto=format&fit=crop&w=900&q=80" alt="Art africain">
+              <div class="gallery-caption">
+                <strong>Inspiration africaine</strong>
+                <span>Formes, textures et symboles.</span>
+              </div>
+            </div>
+            <div class="gallery-item reveal">
+              <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=900&q=80" alt="Galerie d'art">
+              <div class="gallery-caption">
+                <strong>Exposition</strong>
+                <span>Présence artistique et culturelle.</span>
+              </div>
+            </div>
+            <div class="gallery-item reveal">
+              <img src="https://images.unsplash.com/photo-1459908676235-d5f02a50184b?auto=format&fit=crop&w=900&q=80" alt="Atelier artistique">
+              <div class="gallery-caption">
+                <strong>Travail en atelier</strong>
+                <span>Le geste artisanal au centre.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="evenements" class="page">
+      <div class="hero" style="background-image:url('https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1800&q=80');">
+        <div class="container hero-content">
+          <span class="eyebrow">Événements & expositions</span>
+          <h1>Umbadji au contact du public.</h1>
+          <p>La marque participe à des expositions, rencontres entrepreneuriales, foires, événements culturels et espaces de valorisation de l’artisanat congolais.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="openWhatsApp('Bonjour Umbadji, je souhaite vous inviter à un événement ou une exposition.')">Inviter Umbadji</button>
+            <button class="btn btn-outline" onclick="showPage('galerie')">Voir la galerie</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-title reveal">
+            <span class="label">Présence culturelle</span>
+            <h2>Expositions, rencontres et vitrines artisanales.</h2>
+            <p>Umbadji présente ses créations dans des cadres qui mettent en valeur l’art, l’entrepreneuriat, la culture et les savoir-faire locaux.</p>
+          </div>
+
+          <div class="timeline">
+            <div class="event-card reveal">
+              <div class="event-date">
+                <strong>Expo</strong>
+                <span>Artisanat & culture</span>
+              </div>
+              <div>
+                <h3>Présentation de créations en malachite</h3>
+                <p>Exposition de bijoux, objets décoratifs et pièces artistiques conçus autour de la malachite et des matières africaines.</p>
+              </div>
+            </div>
+
+            <div class="event-card reveal">
+              <div class="event-date">
+                <strong>Salon</strong>
+                <span>Entrepreneuriat</span>
+              </div>
+              <div>
+                <h3>Rencontres avec clients et partenaires</h3>
+                <p>Participation à des rencontres professionnelles pour présenter l’univers Umbadji, développer la marque et créer des collaborations.</p>
+              </div>
+            </div>
+
+            <div class="event-card reveal">
+              <div class="event-date">
+                <strong>Galerie</strong>
+                <span>Créations uniques</span>
+              </div>
+              <div>
+                <h3>Mise en avant des pièces personnalisées</h3>
+                <p>Présentation de créations réalisées sur commande pour valoriser l’identité, le cadeau d’exception et l’objet culturel.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section light">
+        <div class="container">
+          <div class="section-title center reveal">
+            <span class="label">Témoignages</span>
+            <h2>Des clients sensibles à l’authenticité.</h2>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="testimonial reveal">
+              <p>“Une pièce élégante, différente et très symbolique. La finition donne vraiment de la valeur à l’objet.”</p>
+              <div class="client">
+                <div class="avatar">A</div>
+                <div>
+                  <strong>Amateur d’art</strong>
+                  <span>Objet décoratif</span>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial reveal">
+              <p>“Le bijou garde un style africain tout en restant moderne. C’est exactement ce que je recherchais.”</p>
+              <div class="client">
+                <div class="avatar">M</div>
+                <div>
+                  <strong>Cliente bijou</strong>
+                  <span>Bracelet artisanal</span>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial reveal">
+              <p>“La commande personnalisée a permis d’obtenir une création forte, adaptée à l’occasion.”</p>
+              <div class="client">
+                <div class="avatar">K</div>
+                <div>
+                  <strong>Commande privée</strong>
+                  <span>Pièce sur mesure</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="contact" class="page">
+      <div class="hero" style="background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=80');">
+        <div class="container hero-content">
+          <span class="eyebrow">Contact</span>
+          <h1>Discutons de votre prochaine création.</h1>
+          <p>Pour commander une pièce, demander une personnalisation, inviter Umbadji à une exposition ou obtenir plus d’informations, contactez directement la marque.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="openWhatsApp('Bonjour Umbadji, je souhaite obtenir des informations sur vos créations.')">WhatsApp</button>
+            <a class="btn btn-outline" href="https://www.instagram.com/umbadji/" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container form-wrap">
+          <div class="contact-box reveal">
+            <h3>Coordonnées</h3>
+            <p>Umbadji reçoit les demandes de commandes, collaborations, expositions et personnalisations.</p>
+
+            <div class="contact-list">
+              <a href="#" onclick="openWhatsApp('Bonjour Umbadji, je souhaite vous contacter.')">WhatsApp : +243 XXX XXX XXX</a>
+              <a href="https://www.instagram.com/umbadji/" target="_blank" rel="noopener">Instagram : @umbadji</a>
+              <div>Activité : art, bijoux, malachite, artisanat congolais</div>
+            </div>
+
+            <button class="btn btn-primary" onclick="showPage('creations')">Voir les créations</button>
+          </div>
+
+          <form id="contactForm" class="reveal">
+            <div class="form-grid">
+              <div class="field">
+                <label for="contactName">Nom complet</label>
+                <input type="text" id="contactName" placeholder="Votre nom" required>
+              </div>
+              <div class="field">
+                <label for="contactPhone">Téléphone</label>
+                <input type="tel" id="contactPhone" placeholder="+243 ..." required>
+              </div>
+              <div class="field full">
+                <label for="contactSubject">Sujet</label>
+                <select id="contactSubject" required>
+                  <option value="">Choisir un sujet</option>
+                  <option>Commande de produit</option>
+                  <option>Commande personnalisée</option>
+                  <option>Exposition ou événement</option>
+                  <option>Collaboration</option>
+                  <option>Autre demande</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="contactMessage">Message</label>
+                <textarea id="contactMessage" placeholder="Votre message..." required></textarea>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Envoyer sur WhatsApp</button>
+            <div id="contactFormMessage" class="form-message"></div>
+          </form>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" onclick="showPage('accueil')" style="margin-bottom:18px;">
+          <div class="brand-mark">UM</div>
+          <div class="brand-text">
+            <strong>Umbadji</strong>
+            <span>Artisanat congolais</span>
+          </div>
+        </div>
+        <p>Marque artisanale congolaise spécialisée dans les œuvres d’art en malachite, bijoux artisanaux, créations en cuivre, bronze, cauris et objets décoratifs inspirés de l’identité africaine.</p>
+      </div>
+
+      <div>
+        <h3>Navigation</h3>
+        <div class="footer-links">
+          <a href="#" onclick="showPage('accueil')">Accueil</a>
+          <a href="#" onclick="showPage('apropos')">À propos</a>
+          <a href="#" onclick="showPage('creations')">Créations</a>
+          <a href="#" onclick="showPage('galerie')">Galerie</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Créations</h3>
+        <div class="footer-links">
+          <a href="#" onclick="showPage('bijoux')">Bijoux</a>
+          <a href="#" onclick="showPage('malachite')">Objets en malachite</a>
+          <a href="#" onclick="showPage('personnalise')">Commandes personnalisées</a>
+          <a href="#" onclick="showPage('evenements')">Événements</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Contact</h3>
+        <div class="footer-links">
+          <a href="#" onclick="openWhatsApp('Bonjour Umbadji, je souhaite vous contacter.')">WhatsApp : +243 XXX XXX XXX</a>
+          <a href="https://www.instagram.com/umbadji/" target="_blank" rel="noopener">Instagram : @umbadji</a>
+          <a href="#" onclick="showPage('contact')">Formulaire de contact</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Umbadji. Tous droits réservés.</span>
+      <span>Art, culture et artisanat congolais.</span>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Retour en haut">↑</button>
+
+  <script>
+    const whatsappNumber = "243XXXXXXXXX";
+
+    const products = [
+      {
+        name: "Bague en malachite",
+        category: "Bijoux",
+        description: "Bague artisanale en malachite avec finition élégante pour une présence sobre et culturelle.",
+        material: "Malachite",
+        availability: "Disponible sur commande",
+        image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=80",
+        popular: true
+      },
+      {
+        name: "Bracelet en malachite",
+        category: "Bijoux",
+        description: "Bracelet travaillé autour des nuances vertes de la malachite, idéal pour un style distinctif.",
+        material: "Malachite",
+        availability: "Disponible",
+        image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=80",
+        popular: true
+      },
+      {
+        name: "Bracelet en cuivre",
+        category: "Cuivre",
+        description: "Bracelet artisanal en cuivre avec une finition chaude, naturelle et intemporelle.",
+        material: "Cuivre",
+        availability: "Disponible sur commande",
+        image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=900&q=80",
+        popular: false
+      },
+      {
+        name: "Boucles d’oreilles en malachite",
+        category: "Bijoux",
+        description: "Boucles d’oreilles élégantes en pierre verte, pensées pour accompagner une tenue raffinée.",
+        material: "Malachite",
+        availability: "Disponible",
+        image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=900&q=80",
+        popular: true
+      },
+      {
+        name: "Collier artisanal avec cauris",
+        category: "Bijoux",
+        description: "Collier inspiré des symboles africains, associant cauris et finition artisanale.",
+        material: "Cauris",
+        availability: "Disponible sur commande",
+        image: "https://images.unsplash.com/photo-1531995811006-35cb42e1a022?auto=format&fit=crop&w=900&q=80",
+        popular: false
+      },
+      {
+        name: "Carte du Katanga en malachite",
+        category: "Malachite",
+        description: "Pièce décorative forte, conçue pour valoriser l’identité du Katanga avec une matière emblématique.",
+        material: "Malachite",
+        availability: "Sur commande",
+        image: "https://images.unsplash.com/photo-1615486511262-c27cf0a0d45f?auto=format&fit=crop&w=900&q=80",
+        popular: true
+      },
+      {
+        name: "Sculpture décorative en malachite",
+        category: "Décoration",
+        description: "Objet artistique destiné aux intérieurs, bureaux et espaces de réception.",
+        material: "Malachite",
+        availability: "Sur commande",
+        image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=80",
+        popular: false
+      },
+      {
+        name: "Pièce personnalisée sur commande",
+        category: "Personnalisé",
+        description: "Création réalisée selon votre idée, votre matière préférée et l’occasion souhaitée.",
+        material: "Malachite, cuivre, bronze ou cauris",
+        availability: "Sur commande",
+        image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80",
+        popular: true
+      }
+    ];
+
+    const pages = document.querySelectorAll(".page");
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const backTop = document.getElementById("backTop");
+
+    function showPage(pageId){
+      pages.forEach(page => page.classList.remove("active"));
+      const target = document.getElementById(pageId);
+      if(target){
+        target.classList.add("active");
+      }
+
+      navButtons.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === pageId);
+      });
+
+      document.body.classList.remove("menu-open");
+      window.scrollTo({top:0, behavior:"smooth"});
+      setTimeout(observeReveals, 80);
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener("click", () => showPage(btn.dataset.page));
+    });
+
+    menuToggle.addEventListener("click", () => {
+      document.body.classList.toggle("menu-open");
+    });
+
+    function openWhatsApp(message){
+      const encodedMessage = encodeURIComponent(message);
+      const link = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+      window.open(link, "_blank");
+    }
+
+    function productCard(product){
+      const safeMessage = `Bonjour Umbadji, je souhaite commander : ${product.name}. Matière : ${product.material}. Disponibilité : ${product.availability}.`;
+      return `
+        <article class="product-card reveal" data-category="${product.category}">
+          <div class="product-img">
+            <img src="${product.image}" alt="${product.name}">
+            <span class="tag">${product.category}</span>
+          </div>
+          <div class="product-body">
+            <h3>${product.name}</h3>
+            <p>${product.description}</p>
+            <div class="product-meta">
+              <span><strong>Matière :</strong> ${product.material}</span>
+              <span><strong>Disponibilité :</strong> ${product.availability}</span>
+            </div>
+            <button class="btn btn-primary" onclick="openWhatsApp('${safeMessage.replace(/'/g, "\\'")}')">Commander</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProducts(){
+      document.getElementById("productsGrid").innerHTML = products.map(productCard).join("");
+      document.getElementById("popularProducts").innerHTML = products.filter(p => p.popular).slice(0,4).map(productCard).join("");
+      document.getElementById("jewelryProducts").innerHTML = products.filter(p => p.category === "Bijoux").map(productCard).join("");
+      document.getElementById("malachiteProducts").innerHTML = products.filter(p => p.category === "Malachite" || p.material.includes("Malachite")).map(productCard).join("");
+      observeReveals();
+    }
+
+    document.addEventListener("click", function(e){
+      if(e.target.classList.contains("filter-btn")){
+        const filter = e.target.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+        e.target.classList.add("active");
+
+        document.querySelectorAll("#productsGrid .product-card").forEach(card => {
+          const match = filter === "all" || card.dataset.category === filter || card.innerText.includes(filter);
+          card.style.display = match ? "flex" : "none";
+        });
+      }
+    });
+
+    function validateText(value){
+      return value && value.trim().length >= 2;
+    }
+
+    function showFormMessage(element, type, text){
+      element.className = `form-message ${type}`;
+      element.textContent = text;
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = document.getElementById("orderName").value.trim();
+      const phone = document.getElementById("orderPhone").value.trim();
+      const type = document.getElementById("orderType").value;
+      const material = document.getElementById("orderMaterial").value;
+      const message = document.getElementById("orderMessage").value.trim();
+      const feedback = document.getElementById("orderFormMessage");
+
+      if(!validateText(name) || !validateText(phone) || !type || !material || !validateText(message)){
+        showFormMessage(feedback, "error", "Veuillez compléter tous les champs avant l’envoi.");
+        return;
+      }
+
+      const finalMessage = `Bonjour Umbadji, je souhaite faire une commande personnalisée.%0A%0ANom : ${name}%0ATéléphone : ${phone}%0AType de création : ${type}%0AMatière souhaitée : ${material}%0ADescription : ${message}`;
+      showFormMessage(feedback, "success", "Votre demande est prête. Ouverture de WhatsApp...");
+      window.open(`https://wa.me/${whatsappNumber}?text=${finalMessage}`, "_blank");
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = document.getElementById("contactName").value.trim();
+      const phone = document.getElementById("contactPhone").value.trim();
+      const subject = document.getElementById("contactSubject").value;
+      const message = document.getElementById("contactMessage").value.trim();
+      const feedback = document.getElementById("contactFormMessage");
+
+      if(!validateText(name) || !validateText(phone) || !subject || !validateText(message)){
+        showFormMessage(feedback, "error", "Veuillez compléter tous les champs avant l’envoi.");
+        return;
+      }
+
+      const finalMessage = `Bonjour Umbadji,%0A%0ANom : ${name}%0ATéléphone : ${phone}%0ASujet : ${subject}%0AMessage : ${message}`;
+      showFormMessage(feedback, "success", "Votre message est prêt. Ouverture de WhatsApp...");
+      window.open(`https://wa.me/${whatsappNumber}?text=${finalMessage}`, "_blank");
+    });
+
+    function observeReveals(){
+      const reveals = document.querySelectorAll(".page.active .reveal");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            entry.target.classList.add("visible");
+          }
+        });
+      }, {threshold:.12});
+
+      reveals.forEach(item => observer.observe(item));
+    }
+
+    window.addEventListener("scroll", () => {
+      backTop.classList.toggle("visible", window.scrollY > 500);
+    });
+
+    backTop.addEventListener("click", () => {
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    renderProducts();
+    observeReveals();
+  </script>
+</body>
+</html>
